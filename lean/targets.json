@@ -24,6 +24,30 @@
           "value": "固定的十项递推可由初值确定后续计数。对原始归一化数组族证明此式，可将局部互补颜色排斥及全局行优先首次出现限制与有限状态计数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The first recurrence at height twelve uses heights eleven through two. Horizontal bonds remain at height one, adjacent-row bonds use only existing successors, and the finite column types enforce the edge of the strip.",
+        "correspondence": {
+          "conclusion": "The proposition asserts the integer equality for the normalized count with all ten signed coefficients and their original lags.",
+          "correspondence": "The frozen proof obligations have exact README and Lean anchors. The positive height restriction, integer coercion and lag indices match the empirical source formula and the fixed upstream statement.",
+          "definitions": "Fin n × Fin 5 → Fin 8 encodes the grid and its colours. The count is the cardinality of the finite assignments that satisfy legal.",
+          "hypotheses": "Every counted assignment has a top-left zero, the three contained bond exclusions, and the strict row-major prerequisites. The recurrence is asserted at every height at least twelve.",
+          "reviewer": "site-review-SwiPP0Q9P-LGq9aC97CUZ6a1v6mkRTzWHi1B_T_8xQc",
+          "scope": "The sole assertion here is the width-five A233199 recurrence. The source’s parent table and adjacent entries are cross-references, and the induction or transfer implementation is outside the target statement.",
+          "source_statement": "OEIS A233199 NAME defines the arrays, OFFSET gives 1,1, and FORMULA states the empirical recurrence for n > 11. The frozen README states the corresponding proof obligation."
+        },
+        "dependencies": "The frozen proposition imports Mathlib. The solution imports the fixed width-five result, whose literal count uses the shared strip legality at width five.",
+        "domains": "Positive heights in the definition are represented by natural heights above zero, with the finite index widths and colour labels fixed at five and eight. Every recurrence count is coerced to an integer.",
+        "evidence": {
+          "audit_sha256": "11b31b3b517222d1e80680000cf36894857022e104d07efe79f3b5c021db5e9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a057ece077a32b43967decd27c5e7fd03da639b0e36722987d02faec23998b0a"
+        },
+        "nonvacuity": "For every positive height, A(i,j) = (2i+j) mod 3 is anchored and legal. Its horizontal, vertical and antidiagonal colour pairs differ, their sums are below seven, and the first 1 appears before the first 2.",
+        "preparer": "site-publication-58241b57b509c2cba6dba35a6970cefbc03a14fe",
+        "reviewer": "site-review-SwiPP0Q9P-LGq9aC97CUZ6a1v6mkRTzWHi1B_T_8xQc",
+        "source_sha256": "add4d03e8eba67752c51a2b49010289b756f82952c88db3dcd33993de2d9e1e0",
+        "target_digest": "7da3d3da5286631053a02cf862bcfaaaaee5189fe93342a37c21713678d90302"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "58241b57b509c2cba6dba35a6970cefbc03a14fe",
         "sha256": "add4d03e8eba67752c51a2b49010289b756f82952c88db3dcd33993de2d9e1e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7da3d3da5286631053a02cf862bcfaaaaee5189fe93342a37c21713678d90302"
     }
   }
