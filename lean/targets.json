@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131749-EFED-hardin-a233199-width-five-eight-colour-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the following empirical recurrence for the normalized eight-colour array count $a(n)$ holds for every integer $n\\ge 12$, with the equality interpreted in $\\mathbb{Z}$.\n\n$$\\begin{aligned}\na(n)={}&736a(n-1)-203776a(n-2)+33062912a(n-3)\\\\\n&-3665821696a(n-4)+270851375104a(n-5)\\\\\n&-10685878632448a(n-6)-116548232544256a(n-7)\\\\\n&+35184372088832000a(n-8)-1423137482249076736a(n-9)\\\\\n&+18446744073709551616a(n-10).\n\\end{aligned}$$",
+          "title": "Hardin's conjectured OEIS A233199 recurrence for width-five eight-colour arrays",
+          "value": "A fixed ten-lag recurrence determines every count from the initial values. Establishing it for the literal normalized array family links local colour-pair exclusions and global row-major first-use restrictions to finite-state enumeration."
+        },
+        "zh": {
+          "statement": "证明归一化八色数组计数 $a(n)$ 的如下经验递推式对每个整数 $n\\ge 12$ 均成立，等式在 $\\mathbb{Z}$ 中理解。\n\n$$\\begin{aligned}\na(n)={}&736a(n-1)-203776a(n-2)+33062912a(n-3)\\\\\n&-3665821696a(n-4)+270851375104a(n-5)\\\\\n&-10685878632448a(n-6)-116548232544256a(n-7)\\\\\n&+35184372088832000a(n-8)-1423137482249076736a(n-9)\\\\\n&+18446744073709551616a(n-10).\n\\end{aligned}$$",
+          "title": "Hardin 的 OEIS A233199 五列八色数组计数递推猜想",
+          "value": "固定的十项递推可由初值确定后续计数。对原始归一化数组族证明此式，可将局部互补颜色排斥及全局行优先首次出现限制与有限状态计数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233199, NAME (array definition), OFFSET 1,1, FORMULA (the line beginning “Empirical:” and ending “for n>11”). AUTHOR gives R. H. Hardin, Dec 05 2013.",
+        "path": "README.md",
+        "prior_credit": "Hardin’s OEIS entry labels the recurrence empirical. The fixed TrureTuring declaration D5.S3.Combinatorics.TraceAvoidingArrays.ComplementaryPairs.HardinA233199Recurrence.result proves the same normalized array recurrence for every natural height at least twelve. Its literal count uses the shared eight-colour strip legality predicate. The AUTHOR field dates the entry to 5 December 2013. The precise date of the empirical formula is unverified.",
+        "revision": "58241b57b509c2cba6dba35a6970cefbc03a14fe",
+        "sha256": "add4d03e8eba67752c51a2b49010289b756f82952c88db3dcd33993de2d9e1e0"
+      },
+      "state": "preparing",
+      "target_digest": "7da3d3da5286631053a02cf862bcfaaaaee5189fe93342a37c21713678d90302"
+    }
+  }
 }
