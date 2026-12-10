@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS first index is one. The target has a total count function on naturals and the existential anchor makes its zero-height value zero, outside the source range.",
+      "clause": "array-count",
+      "conclusion": "The resulting natural cardinality is the source sequence term at the same height. The recurrence uses its integer image.",
+      "definitions": "Fin n × Fin 5 and Fin 8 represent the zero-based grid and eight labels in the NAME field. Filtering the finite function space by legal and taking card gives a(n).",
+      "dependencies": "The definition uses Mathlib finite functions and Finset.card together with the frozen legal predicate.",
+      "hypotheses": "The filter enforces the anchored cell, contained-bond rules and first-use implications together for each assignment.",
+      "nonvacuity": "The first archived term is 48. The assignment A(i,j) = (2i+j) mod 3 also supplies a legal array at every positive height.",
+      "quantifiers": "At each fixed positive height the finite domain includes every row and each of the five columns, and the count ranges over all functions on that domain.",
+      "scope_and_credit": "Hardin’s OEIS NAME and OFFSET define the normalized array family. The top-left and first-use conditions fix the literal counting convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one row the coordinate is well defined. At zero rows the existential anchor is false and every recurrence argument has positive height.",
+      "clause": "top-left-anchor",
+      "conclusion": "Every counted assignment satisfies A(0,0) = 0, and the anchor accepts any array with that value at the designated cell.",
+      "definitions": "The second coordinate is zero in Fin 5, so A (i, 0) = 0 is the required colour at the top-left cell.",
+      "dependencies": "The anchor uses Fin values directly. The fixed upstream widthLegal has the same quantified anchor at width five.",
+      "hypotheses": "At positive height the top-left coordinate exists and the constraint fixes its colour to the label zero.",
+      "nonvacuity": "The anchored row 0, 1, 2, 0, 1 satisfies every rule on a height-one strip.",
+      "quantifiers": "The existential row index has type Fin n and must have value zero, so its unique permitted position is row zero.",
+      "scope_and_credit": "The fixed cell is explicit in the NAME field and remains part of Hardin’s count in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both x and y range over labels zero through seven, so the complement rule includes the boundary pair of labels zero and seven.",
+      "clause": "bond-colour-exclusions",
+      "conclusion": "The local predicate permits exactly the source-compatible label pairs along each specified bond.",
+      "definitions": "For colours x and y in Fin 8, y is complementary to x exactly when x.val + y.val = 7 in natural-number arithmetic.",
+      "dependencies": "The geometry predicates call this test. The fixed upstream Bond has the identical conjunction on Fin 8.",
+      "hypotheses": "The conjunction requires both unequal labels and a sum different from seven.",
+      "nonvacuity": "Labels zero and one make a legal bond, equal labels fail distinctness, and labels zero and seven fail the complement test.",
+      "quantifiers": "The two-label test is used at every contained bond specified by rowLegal or bonds.",
+      "scope_and_credit": "The exclusions are Hardin’s source rule about a cell’s own value and the value seven minus its label.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one only horizontal constraints arise. At the last row there is no successor pair, and at the last column there is no wraparound.",
+      "clause": "contained-bond-geometry",
+      "conclusion": "The conditions cover just the horizontal, vertical and antidiagonal bonds listed in the OEIS NAME field.",
+      "definitions": "For j in Fin 4, j.castSucc is column j and j.succ is column j+1 in Fin 5. The antidiagonal joins upper j+1 to lower j.",
+      "dependencies": "The two geometry predicates use the shared bond test, and legal invokes them for the appropriate rows. Upstream rowLegal and bonds have the same definitions.",
+      "hypotheses": "The adjacent row clause in legal requires i.val + 1 < n, and the column types keep every tested endpoint inside the array.",
+      "nonvacuity": "At height two all three bond types occur. The cyclic assignment A(i,j) = (2i+j) mod 3 satisfies all of them.",
+      "quantifiers": "Every row uses four horizontal bonds. Each pair of consecutive rows uses five vertical bonds and four antidiagonal bonds.",
+      "scope_and_credit": "Hardin’s antidiagonal convention joins the upper-right and lower-left positions of a cell square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no earlier cell at row zero and column zero. The order also makes the last cell of each earlier row precede the first cell of the next row.",
+      "clause": "strict-first-use",
+      "conclusion": "The normalization accepts precisely the assignments satisfying the three strict row-major prerequisites. Labels may be absent.",
+      "definitions": "The order r < i or r = i and k < j is equivalent to 5r+k < 5i+j at width five. The initial flags are all false.",
+      "dependencies": "The frozen prior and normal specialize the same predicates as upstream prior and widthNormal at width five, with the same false initial flags.",
+      "hypotheses": "Labels 2 through 6 require an earlier 1, labels 3 through 5 also require an earlier 2, and label 4 also requires an earlier 3.",
+      "nonvacuity": "The row 0, 1, 2, 0, 1 witnesses first use of 1 before 2 and leaves labels 3 through 7 absent.",
+      "quantifiers": "The implications apply at every cell. Each required earlier occurrence is witnessed by some row and column in the same array.",
+      "scope_and_credit": "The three implications express Hardin’s row-major wording. The fixed archive explicitly permits absent colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first possible height is twelve. There the ten lag indices are eleven through two, so natural subtraction represents each intended lag.",
+      "clause": "height-and-integer-equality",
+      "conclusion": "At each permitted height the claimed equality is interpreted in the integers, retaining all negative contributions.",
+      "definitions": "The cardinality function returns naturals. The left-hand coercion fixes the equality and the right-hand arithmetic in the integers.",
+      "dependencies": "The bound and coercion match the signature of the fixed result and use the same natural height argument.",
+      "hypotheses": "The only outer antecedent is 12 ≤ n. Array legality belongs inside the count being compared.",
+      "nonvacuity": "Height twelve satisfies the bound, and the anchored family A(i,j) = (2i+j) mod 3 gives a nonempty counting family at the permitted heights.",
+      "quantifiers": "The target quantifies over every natural n satisfying 12 ≤ n, which is the set of integer heights specified by the source n > 11.",
+      "scope_and_credit": "The bound is from the empirical OEIS FORMULA line. TrureTuring proves the same quantified integer statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 12 the equation combines a(11) through a(2). The displayed final period is sentence punctuation.",
+      "clause": "all-ten-signed-lags",
+      "conclusion": "The target equals a(n) to the signed sum with the source’s ten coefficients in order, including negative sixth and seventh terms.",
+      "definitions": "Each term is the source coefficient times the count at its own lag n−k. The largest coefficient, 18446744073709551616, multiplies a(n−10).",
+      "dependencies": "The fixed upstream result has exactly these signed terms. Solution.lean identifies the two cardinalities and applies that result in the positive direction.",
+      "hypotheses": "The height bound keeps each lag within the source range and the integer expression supports both positive and negative terms.",
+      "nonvacuity": "The equation asserts an arithmetic relation among actual finite counts at a concrete first height and at every larger height.",
+      "quantifiers": "The ten-term equation is required at each height covered by the universal quantifier, with no additional parameters.",
+      "scope_and_credit": "Hardin is credited for the empirical recurrence. The later fixed theorem is credited to TrureTuring, and the proposed submission invokes it for the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a057ece077a32b43967decd27c5e7fd03da639b0e36722987d02faec23998b0a",
+  "repository": "lean4human/L4H-20261210-131749-EFED-hardin-a233199-width-five-eight-colour-recurrence",
+  "reviewer_operation": "site-review-SwiPP0Q9P-LGq9aC97CUZ6a1v6mkRTzWHi1B_T_8xQc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS NAME, OFFSET and FORMULA are all represented. The audit covers the dimensions, colours, anchored cell, contained bonds, strict row-major prerequisites, height threshold, integer arithmetic, and each of the ten signed lag terms. COMMENTS identifies the parent table and CROSSREFS lists related entries. The fixed archive’s Problem section records the same single assertion.",
+  "source_digest": "add4d03e8eba67752c51a2b49010289b756f82952c88db3dcd33993de2d9e1e0",
+  "target_id": "proposition"
+}

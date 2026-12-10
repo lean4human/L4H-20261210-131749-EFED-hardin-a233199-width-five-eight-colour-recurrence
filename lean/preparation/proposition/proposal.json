@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $a(n)$ be the number of arrays $A:\\{0,\\ldots,n-1\\}\\times\\{0,\\ldots,4\\}\\to\\{0,\\ldots,7\\}$ satisfying all of the following conditions.",
+      "id": "array-count",
+      "lean_fragment": "noncomputable def Hardin233199Target.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 5 → Fin 8 => Hardin233199Target.legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, let $a(n)$ be the number of arrays $A:\\{0,\\ldots,n-1\\}\\times\\{0,\\ldots,4\\}\\to\\{0,\\ldots,7\\}$ satisfying all of the following conditions.\n\n- $A(0,0)=0$.",
+      "id": "top-left-anchor",
+      "lean_fragment": "def Hardin233199Target.legal {n : ℕ} (A : Fin n × Fin 5 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The colours at the two cells of each contained horizontal bond $(i,j),(i,j+1)$, vertical bond $(i,j),(i+1,j)$ and antidiagonal bond $(i,j+1),(i+1,j)$ must be distinct and must not sum to $7$.",
+      "id": "bond-colour-exclusions",
+      "lean_fragment": "def Hardin233199Target.bond (x y : Fin 8) : Prop :=\n  x ≠ y ∧ x.val + y.val ≠ 7",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The colours at the two cells of each contained horizontal bond $(i,j),(i,j+1)$, vertical bond $(i,j),(i+1,j)$ and antidiagonal bond $(i,j+1),(i+1,j)$ must be distinct and must not sum to $7$.",
+      "id": "contained-bond-geometry",
+      "lean_fragment": "def Hardin233199Target.rowLegal (c : Fin 5 → Fin 8) : Prop :=\n  ∀ j : Fin 4, Hardin233199Target.bond (c j.castSucc) (c j.succ)\n\ndef Hardin233199Target.bonds (c d : Fin 5 → Fin 8) : Prop :=\n  (∀ j : Fin 5, Hardin233199Target.bond (c j) (d j)) ∧\n    ∀ j : Fin 4, Hardin233199Target.bond (c j.succ) (d j.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- In strict row-major order (the order of $5i+j$), every occurrence of a colour in $\\{2,3,4,5,6\\}$ has an earlier $1$, every occurrence of a colour in $\\{3,4,5\\}$ has an earlier $2$, and every occurrence of $4$ has an earlier $3$. Colours need not all occur.",
+      "id": "strict-first-use",
+      "lean_fragment": "def Hardin233199Target.prior {n : ℕ} (f : Fin n → Fin 5 → Fin 8)\n    (i : Fin n) (j : Fin 5) (d : Fin 8) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\ndef Hardin233199Target.normal {n : ℕ} (s : Bool × Bool × Bool)\n    (f : Fin n → Fin 5 → Fin 8) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4 ∨ f i j = 5 ∨ f i j = 6) →\n    s.1 = true ∨ Hardin233199Target.prior f i j 1) ∧\n    ((f i j = 3 ∨ f i j = 4 ∨ f i j = 5) →\n      s.2.1 = true ∨ Hardin233199Target.prior f i j 2) ∧\n    (f i j = 4 → s.2.2 = true ∨ Hardin233199Target.prior f i j 3)\n\ndef Hardin233199Target.legal {n : ℕ} (A : Fin n × Fin 5 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, Hardin233199Target.rowLegal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n), Hardin233199Target.bonds (fun j => A (i, j))\n      (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    Hardin233199Target.normal (false, false, false) (fun i j => A (i, j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the following empirical recurrence for the normalized eight-colour array count $a(n)$ holds for every integer $n\\ge 12$, with the equality interpreted in $\\mathbb{Z}$.",
+      "id": "height-and-integer-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 ≤ n →\n    (Hardin233199Target.a n : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{aligned}\na(n)={}&736a(n-1)-203776a(n-2)+33062912a(n-3)\\\\\n&-3665821696a(n-4)+270851375104a(n-5)\\\\\n&-10685878632448a(n-6)-116548232544256a(n-7)\\\\\n&+35184372088832000a(n-8)-1423137482249076736a(n-9)\\\\\n&+18446744073709551616a(n-10).\n\\end{aligned}$$",
+      "id": "all-ten-signed-lags",
+      "lean_fragment": "    (Hardin233199Target.a n : ℤ) =\n      736 * Hardin233199Target.a (n - 1) - 203776 * Hardin233199Target.a (n - 2)\n      + 33062912 * Hardin233199Target.a (n - 3) - 3665821696 * Hardin233199Target.a (n - 4)\n      + 270851375104 * Hardin233199Target.a (n - 5) - 10685878632448 * Hardin233199Target.a (n - 6)\n      - 116548232544256 * Hardin233199Target.a (n - 7) + 35184372088832000 * Hardin233199Target.a (n - 8)\n      - 1423137482249076736 * Hardin233199Target.a (n - 9) + 18446744073709551616 * Hardin233199Target.a (n - 10)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-58241b57b509c2cba6dba35a6970cefbc03a14fe",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines the literal normalized array count and states all ten signed terms as an integer equality for every height from twelve onward.",
+      "credit": "R. H. Hardin is the listed author of OEIS A233199, dated 5 December 2013. The entry presents the formula as empirical. The fixed TrureTuring theorem supplies the later formal proof.",
+      "motivation": "The ten-lag recurrence determines all later values from the first eleven and links local colour exclusions and global first-use restrictions to finite-state enumeration.",
+      "statement": "Prove that the following empirical recurrence for the normalized eight-colour array count $a(n)$ holds for every integer $n\\ge 12$, with the equality interpreted in $\\mathbb{Z}$.\n\n$$\\begin{aligned}\na(n)={}&736a(n-1)-203776a(n-2)+33062912a(n-3)\\\\\n&-3665821696a(n-4)+270851375104a(n-5)\\\\\n&-10685878632448a(n-6)-116548232544256a(n-7)\\\\\n&+35184372088832000a(n-8)-1423137482249076736a(n-9)\\\\\n&+18446744073709551616a(n-10).\n\\end{aligned}$$",
+      "title": "Hardin's conjectured OEIS A233199 recurrence for width-five eight-colour arrays"
+    },
+    "zh": {
+      "contribution": "冻结目标定义原题的归一化数组计数，并对从十二起的每个高度陈述包含全部十个带符号项的整数等式。",
+      "credit": "OEIS A233199 的 AUTHOR 栏署名 R. H. Hardin，日期为 2013 年 12 月 5 日。条目将递推标为经验公式。后续形式化证明来自固定版本的 TrureTuring 定理。",
+      "motivation": "这条十项递推可由前十一项确定后续计数，并把局部颜色排斥和全局首次出现约束联系到有限状态计数。",
+      "statement": "证明归一化八色数组计数 $a(n)$ 的如下经验递推式对每个整数 $n\\ge 12$ 均成立，等式在 $\\mathbb{Z}$ 中理解。\n\n$$\\begin{aligned}\na(n)={}&736a(n-1)-203776a(n-2)+33062912a(n-3)\\\\\n&-3665821696a(n-4)+270851375104a(n-5)\\\\\n&-10685878632448a(n-6)-116548232544256a(n-7)\\\\\n&+35184372088832000a(n-8)-1423137482249076736a(n-9)\\\\\n&+18446744073709551616a(n-10).\n\\end{aligned}$$",
+      "title": "Hardin 的 OEIS A233199 五列八色数组计数递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131749-EFED-hardin-a233199-width-five-eight-colour-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first recurrence at height twelve uses heights eleven through two. Horizontal bonds remain at height one, adjacent-row bonds use only existing successors, and the finite column types enforce the edge of the strip.",
+    "correspondence": {
+      "conclusion": "The proposition asserts the integer equality for the normalized count with all ten signed coefficients and their original lags.",
+      "correspondence": "The frozen proof obligations have exact README and Lean anchors. The positive height restriction, integer coercion and lag indices match the empirical source formula and the fixed upstream statement.",
+      "definitions": "Fin n × Fin 5 → Fin 8 encodes the grid and its colours. The count is the cardinality of the finite assignments that satisfy legal.",
+      "hypotheses": "Every counted assignment has a top-left zero, the three contained bond exclusions, and the strict row-major prerequisites. The recurrence is asserted at every height at least twelve.",
+      "reviewer": "site-review-SwiPP0Q9P-LGq9aC97CUZ6a1v6mkRTzWHi1B_T_8xQc",
+      "scope": "The sole assertion here is the width-five A233199 recurrence. The source’s parent table and adjacent entries are cross-references, and the induction or transfer implementation is outside the target statement.",
+      "source_statement": "OEIS A233199 NAME defines the arrays, OFFSET gives 1,1, and FORMULA states the empirical recurrence for n > 11. The frozen README states the corresponding proof obligation."
+    },
+    "dependencies": "The frozen proposition imports Mathlib. The solution imports the fixed width-five result, whose literal count uses the shared strip legality at width five.",
+    "domains": "Positive heights in the definition are represented by natural heights above zero, with the finite index widths and colour labels fixed at five and eight. Every recurrence count is coerced to an integer.",
+    "nonvacuity": "For every positive height, A(i,j) = (2i+j) mod 3 is anchored and legal. Its horizontal, vertical and antidiagonal colour pairs differ, their sums are below seven, and the first 1 appears before the first 2.",
+    "preparer": "site-publication-58241b57b509c2cba6dba35a6970cefbc03a14fe",
+    "reviewer": "site-review-SwiPP0Q9P-LGq9aC97CUZ6a1v6mkRTzWHi1B_T_8xQc",
+    "source_sha256": "add4d03e8eba67752c51a2b49010289b756f82952c88db3dcd33993de2d9e1e0",
+    "target_digest": "7da3d3da5286631053a02cf862bcfaaaaee5189fe93342a37c21713678d90302"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A233199, NAME (array definition), OFFSET 1,1, FORMULA (the line beginning “Empirical:” and ending “for n>11”). AUTHOR gives R. H. Hardin, Dec 05 2013.",
+    "path": "README.md",
+    "prior_credit": "Hardin’s OEIS entry labels the recurrence empirical. The fixed TrureTuring declaration D5.S3.Combinatorics.TraceAvoidingArrays.ComplementaryPairs.HardinA233199Recurrence.result proves the same normalized array recurrence for every natural height at least twelve. Its literal count uses the shared eight-colour strip legality predicate. The AUTHOR field dates the entry to 5 December 2013. The precise date of the empirical formula is unverified.",
+    "revision": "58241b57b509c2cba6dba35a6970cefbc03a14fe",
+    "sha256": "add4d03e8eba67752c51a2b49010289b756f82952c88db3dcd33993de2d9e1e0"
+  },
+  "source_digest": "add4d03e8eba67752c51a2b49010289b756f82952c88db3dcd33993de2d9e1e0",
+  "sources": {
+    "README.md": {
+      "sha256": "add4d03e8eba67752c51a2b49010289b756f82952c88db3dcd33993de2d9e1e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef Hardin233199Target.bond (x y : Fin 8) : Prop :=\n  x ≠ y ∧ x.val + y.val ≠ 7\n\ndef Hardin233199Target.rowLegal (c : Fin 5 → Fin 8) : Prop :=\n  ∀ j : Fin 4, Hardin233199Target.bond (c j.castSucc) (c j.succ)\n\ndef Hardin233199Target.bonds (c d : Fin 5 → Fin 8) : Prop :=\n  (∀ j : Fin 5, Hardin233199Target.bond (c j) (d j)) ∧\n    ∀ j : Fin 4, Hardin233199Target.bond (c j.succ) (d j.castSucc)\n\ndef Hardin233199Target.prior {n : ℕ} (f : Fin n → Fin 5 → Fin 8)\n    (i : Fin n) (j : Fin 5) (d : Fin 8) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\ndef Hardin233199Target.normal {n : ℕ} (s : Bool × Bool × Bool)\n    (f : Fin n → Fin 5 → Fin 8) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4 ∨ f i j = 5 ∨ f i j = 6) →\n    s.1 = true ∨ Hardin233199Target.prior f i j 1) ∧\n    ((f i j = 3 ∨ f i j = 4 ∨ f i j = 5) →\n      s.2.1 = true ∨ Hardin233199Target.prior f i j 2) ∧\n    (f i j = 4 → s.2.2 = true ∨ Hardin233199Target.prior f i j 3)\n\ndef Hardin233199Target.legal {n : ℕ} (A : Fin n × Fin 5 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, Hardin233199Target.rowLegal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n), Hardin233199Target.bonds (fun j => A (i, j))\n      (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    Hardin233199Target.normal (false, false, false) (fun i j => A (i, j))\n\nnoncomputable def Hardin233199Target.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 5 → Fin 8 => Hardin233199Target.legal A)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 12 ≤ n →\n    (Hardin233199Target.a n : ℤ) =\n      736 * Hardin233199Target.a (n - 1) - 203776 * Hardin233199Target.a (n - 2)\n      + 33062912 * Hardin233199Target.a (n - 3) - 3665821696 * Hardin233199Target.a (n - 4)\n      + 270851375104 * Hardin233199Target.a (n - 5) - 10685878632448 * Hardin233199Target.a (n - 6)\n      - 116548232544256 * Hardin233199Target.a (n - 7) + 35184372088832000 * Hardin233199Target.a (n - 8)\n      - 1423137482249076736 * Hardin233199Target.a (n - 9) + 18446744073709551616 * Hardin233199Target.a (n - 10)\n",
+    "state": "preparing",
+    "target_digest": "7da3d3da5286631053a02cf862bcfaaaaee5189fe93342a37c21713678d90302"
+  },
+  "target_id": "proposition"
+}
